@@ -1,3 +1,4 @@
+import { readJson } from '../support/http.js';
 import { randomUUID } from 'node:crypto';
 import type { INestApplication } from '@nestjs/common';
 import { afterAll,beforeAll,beforeEach,describe,expect,it } from 'vitest';
@@ -17,7 +18,7 @@ async function call(path='/reconciliations',options:{method?:string;body?:unknow
   if(options.key)headers['Idempotency-Key']=options.key;
   if(options.csrf!==false)headers['X-CSRF-Token']=new IdentityService(identityPool,config).csrfToken(token);
   const result=await fetch(`${base}/api/v1${path}`,{method:options.method??'GET',headers,body:options.body===undefined?undefined:JSON.stringify(options.body)});
-  return {status:result.status,headers:result.headers,body:await result.json()};
+  return {status:result.status,headers:result.headers,body:await readJson(result)};
 }
 describe('ACC-01 authenticated staff API',()=>{
   it('creates, lists and reopens one actual principal reconciliation',async()=>{

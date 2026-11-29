@@ -1,3 +1,4 @@
+import { readJson } from '../support/http.js';
 import { randomUUID } from 'node:crypto';
 import type { INestApplication } from '@nestjs/common';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
@@ -25,7 +26,7 @@ async function call(path: string, options: {
     headers['Content-Type'] = 'application/json'; if (options.key)
     headers['Idempotency-Key'] = options.key; if (options.version)
     headers['If-Match'] = `"${options.version}"`; if (options.csrf !== false)
-    headers['X-CSRF-Token'] = new IdentityService(identityPool, config).csrfToken(token); const result = await fetch(`${base}/api/v1${path}`, { method: options.method ?? 'GET', headers, body: options.body === undefined ? undefined : JSON.stringify(options.body) }); return { status: result.status, body: await result.json() }; }
+    headers['X-CSRF-Token'] = new IdentityService(identityPool, config).csrfToken(token); const result = await fetch(`${base}/api/v1${path}`, { method: options.method ?? 'GET', headers, body: options.body === undefined ? undefined : JSON.stringify(options.body) }); return { status: result.status, body: await readJson(result) }; }
 async function submit() { const r = await call('/member/support-requests', { method: 'POST', body: input(), key: randomUUID() }); expect(r.status).toBe(201); return r.body.id as string; }
 async function assign(id: string) { expect((await call(`/support-requests/${id}/assignments`, { staff: true, token: f.administrator.token, method: 'POST', version: 1, key: randomUUID(), body: { officerId: f.officer.actor.userId, reason: 'Fictional assignment' } })).status).toBe(201); }
 const correct = (id: string, key = randomUUID(), body: unknown = { ...input(), reason: 'Member confirmed a corrected answer', message: 'Corrected fictional request' }) => call(`/member/support-requests/${id}/corrections`, { method: 'POST', body, key });

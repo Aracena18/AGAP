@@ -2,6 +2,17 @@
 
 **Submission reference: 6 November 2026, Asia/Manila.** Historical application results retain their original implementation dates. The documentation cleanup did not rerun application, database, browser, cloud, or GPU tests. The subsequent Vercel deployment has its own evidence below; it records no institutional or independent model acceptance.
 
+## Phase 3 workspaces, toolchains, and asset decoupling — 29 November 2026
+
+OPS-STRUCT-04, user-authorized Phase 3 execution on isolated `refactor/phase3-workspaces-toolchains` from `6763f2b`. Converted the repository to npm workspaces with separated browser/Node TypeScript toolchains, consolidated the worker entrypoint, and decoupled runtime landing artwork from `design-library/` with zero behavioral, route, arithmetic, or migration-checksum changes:
+
+- Consolidated `apps/worker/src/main.ts` into `apps/api/src/worker.ts` and removed `apps/worker/`, updating `worker:dev` and `worker:build` in `package.json` while keeping `apps/api/` intact so `public.agap_migrations` checksums and paths remain unchanged.
+- Introduced `tsconfig.base.json`, isolated browser DOM/JSX libs in `tsconfig.json`, and dropped `DOM` from `tsconfig.platform.json` (`lib: ["ES2022"]`), adding `apps/api/test/support/http.ts` (`readJson`) and explicit structural response types in `apps/api/scripts/prepare-recording.ts` and `packages/api-client/src/query-compatibility.test.ts`.
+- Added `"workspaces": ["apps/*", "packages/*"]` to root `package.json` with per-workspace `package.json` manifests (`apps/api`, `packages/domain`, `packages/contracts`, `packages/finance`, `packages/api-client`), synced `package-lock.json` via `npm install --prefer-offline` (verified zero removed packages and zero third-party version changes), and updated `infra/Dockerfile.api`, `infra/Dockerfile.pilot`, and `infra/scripts/verify-build-context.mjs`.
+- Copied the 8 unique Gabay landing WebP assets (byte-for-byte identical SHA-256) into `src/assets/gabay/` (including `turnaround/`), updated `GabayReveal.tsx` and `Turnaround.tsx`, and added a `**/design-library/**` `no-restricted-imports` rule in `eslint.config.js`.
+
+Local verification passed under Node 24.12.0 and disposable test PostgreSQL containers: `npm run typecheck:platform`, `npm run typecheck`, `npm run test:local` (**19 passed**), `npm run lint` (0 errors), `npm run contracts:check`, `npm run build`, `npm run api:build`, `npm run worker:build`, `npm test` (**25 files, 278 passed**), `npm run test:platform` (**65 files, 892 passed**), `npm run typecheck:evaluation` and `npm run test:evaluation` (**5 files, 109 passed**), `npm run test:e2e` (**149 passed, 4 existing skips**), `npm run test:build-context` (9 required synthetic inputs retained; 25 private/local inputs excluded), and `npm run security:check` (only the pre-existing single low-severity `fast-xml-parser` advisory). No UI rules changed, so existing screenshots remain valid. `graft` and `graphify` are unavailable on this host; no graph refresh is claimed.
+
 ## Phase 2 backend modularization and operational hygiene — 29 November 2026
 
 OPS-STRUCT-03, user-authorized Phase 2 execution on isolated `refactor/phase2-backend-modularization` from `7051b2f`. Modularized the API composition root and standardized backend operational hygiene with zero behavioral, route, auth, migration-checksum, or public schema changes:

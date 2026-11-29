@@ -1,3 +1,4 @@
+import { readJson } from '../support/http.js';
 import { randomUUID, createHash } from 'node:crypto';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -28,7 +29,7 @@ async function memberRequest(path:string,token=f.member.token,body?:unknown,vers
   if(version!==undefined)headers['If-Match']=`"${version}"`;
   return fetch(`${base}/api/v1/member${path}`,{method:body===undefined?'GET':'POST',headers,body:body===undefined?undefined:JSON.stringify(body)});
 }
-async function json(path:string,token=f.officer.token,body?:unknown,version?:number){const response=await request(path,token,body,version);const data=await response.json();expect(response.status,JSON.stringify(data)).toBe(body===undefined?200:201);return data;}
+async function json(path:string,token=f.officer.token,body?:unknown,version?:number){const response=await request(path,token,body,version);const data=await readJson(response);expect(response.status,JSON.stringify(data)).toBe(body===undefined?200:201);return data;}
 async function version(){return Number((await owner.query('SELECT version FROM applications.applications WHERE id=$1',[f.appId])).rows[0].version);}
 async function ready(){
   for(const user of [f.officer,f.reviewer])await json(`/applications/${f.appId}/decision-review/conflicts`,user.token,{status:'clear',reference:'Explicit fictional HTTP self-declaration.'},await version());
@@ -50,31 +51,31 @@ describe('CL2 authenticated HTTP and actual owner services',()=>{
     const proof=await json(`${path}/decision-previews`,f.reviewer.token,body,await version());
     expect((await request(`${path}/decisions`,f.reviewer.token,{...body,explanationReviewed:true},await version())).status).toBe(422);
     const envelope={previewId:proof.id,decision:{...body,explanationReviewed:true}},v=await version(),k=randomUUID();
-    const first=await request(`${path}/decisions`,f.reviewer.token,envelope,v,k);expect(first.status).toBe(201);const d=await first.json();
-    expect(await (await request(`${path}/decisions`,f.reviewer.token,envelope,v,k)).json()).toEqual(d);
+    const first=await request(`${path}/decisions`,f.reviewer.token,envelope,v,k);expect(first.status).toBe(201);const d=await readJson(first);
+    expect(await readJson(await request(`${path}/decisions`,f.reviewer.token,envelope,v,k))).toEqual(d);
     const history=await json(`${path}/decisions?limit=1`,f.reviewer.token);expect(history.items).toHaveLength(1);expect(history.items[0].id).toBe(d.id);
     const brief=await json(`${path}/decisions/${d.id}`,f.reviewer.token),document=await request(`${path}/decisions/${d.id}/document`,f.reviewer.token);
     expect(document.status).toBe(200);const bytes=Buffer.from(await document.arrayBuffer());expect(bytes.toString('utf8')).toBe(proof.terms);
     expect(createHash('sha256').update(bytes).digest('hex')).toBe(brief.document.sha256);expect(document.headers.get('X-Content-SHA256')).toBe(brief.document.sha256);
     expect((await request(`${path}/decision-workspace`,f.cashier.token)).status).toBe(403);
-    const memberPath=`/applications/${f.appId}`,memberDecision=await (await memberRequest(`${memberPath}/decision`)).json();
+    const memberPath=`/applications/${f.appId}`,memberDecision=await readJson(await memberRequest(`${memberPath}/decision`));
     expect(memberDecision).toMatchObject({state:'available',data:{id:d.id,accepted:false}});
     expect(JSON.stringify(memberDecision)).not.toMatch(/reviewParticipantIds|approvalLimitCentavos|conflicts|recordedBy/);
     const exact=await memberRequest(`${memberPath}/decision-documents/${brief.document.id}`);expect(exact.status).toBe(200);
-    expect(await exact.json()).toEqual({id:brief.document.id,sha256:brief.document.sha256,mediaType:'text/plain; charset=utf-8',text:proof.terms});
+    expect(await readJson(exact)).toEqual({id:brief.document.id,sha256:brief.document.sha256,mediaType:'text/plain; charset=utf-8',text:proof.terms});
     const other=await memberFixture(f.officer.actor);
     expect((await memberRequest(`${memberPath}/decision-documents/${brief.document.id}`,other.token)).status).toBe(404);
     expect((await request(`/member${memberPath}/decision-documents/${brief.document.id}`)).status).toBe(401);
     expect((await request(`${path}/originations`,f.cashier.token,{method:'cash'})).status).toBe(409);
     const acceptance={decisionId:d.id,documentVersionId:brief.document.id,acknowledgment:true},acceptKey=randomUUID(),acceptV=await version();
     expect((await memberRequest(`${memberPath}/acceptances`,f.member.token,{...acceptance,documentVersionId:randomUUID()},acceptV)).status).toBe(409);
-    const accepted=await memberRequest(`${memberPath}/acceptances`,f.member.token,acceptance,acceptV,acceptKey);expect(accepted.status).toBe(201);const receipt=await accepted.json();
-    expect(await (await memberRequest(`${memberPath}/acceptances`,f.member.token,acceptance,acceptV,acceptKey)).json()).toEqual(receipt);
+    const accepted=await memberRequest(`${memberPath}/acceptances`,f.member.token,acceptance,acceptV,acceptKey);expect(accepted.status).toBe(201);const receipt=await readJson(accepted);
+    expect(await readJson(await memberRequest(`${memberPath}/acceptances`,f.member.token,acceptance,acceptV,acceptKey))).toEqual(receipt);
     expect((await memberRequest(`${memberPath}/acceptances`,f.member.token,acceptance,await version())).status).toBe(409);
-    expect(await(await memberRequest(`${memberPath}/decision`)).json()).toMatchObject({state:'available',data:{accepted:true}});
+    expect(await readJson(await memberRequest(`${memberPath}/decision`))).toMatchObject({state:'available',data:{accepted:true}});
     expect((await request(`${path}/originations`,f.officer.token,{method:'cash'})).status).toBe(403);
-    const originKey=randomUUID(),pending=await request(`${path}/originations`,f.cashier.token,{method:'cash'},undefined,originKey);expect(pending.status).toBe(201);const pendingReceipt=await pending.json();
-    expect(await(await request(`${path}/originations`,f.cashier.token,{method:'cash'},undefined,originKey)).json()).toEqual(pendingReceipt);
+    const originKey=randomUUID(),pending=await request(`${path}/originations`,f.cashier.token,{method:'cash'},undefined,originKey);expect(pending.status).toBe(201);const pendingReceipt=await readJson(pending);
+    expect(await readJson(await request(`${path}/originations`,f.cashier.token,{method:'cash'},undefined,originKey))).toEqual(pendingReceipt);
     expect((await request(`${path}/originations`,f.cashier.token,{method:'cash'})).status).toBe(409);
     expect((await owner.query('SELECT count(*) FROM decisions.acceptances')).rows[0].count).toBe('1');
     expect((await owner.query('SELECT count(*) FROM servicing.originations')).rows[0].count).toBe('1');
@@ -87,11 +88,11 @@ describe('CL2 authenticated HTTP and actual owner services',()=>{
     const body={outcome:'approve',assessmentId:w.assessment.id,recommendationId:r.id,offerVersionId:f.offerId,rationale:'Fictional separate reviewer acceptance replay setup.',departureReason:'',exceptions:[],reviewDate:'2026-12-31'};
     const preview=await json(`${path}/decision-previews`,f.reviewer.token,body,await version());
     const decision=await json(`${path}/decisions`,f.reviewer.token,{previewId:preview.id,decision:{...body,explanationReviewed:true}},await version());
-    const view=await(await memberRequest(`${path}/decision`)).json(),input={decisionId:decision.id,documentVersionId:view.data.documentVersionId,acknowledgment:true},v=await version(),k=randomUUID();
-    const first=await memberRequest(`${path}/acceptances`,f.member.token,input,v,k);expect(first.status).toBe(201);const receipt=await first.json();
+    const view=await readJson(await memberRequest(`${path}/decision`)),input={decisionId:decision.id,documentVersionId:view.data.documentVersionId,acknowledgment:true},v=await version(),k=randomUUID();
+    const first=await memberRequest(`${path}/acceptances`,f.member.token,input,v,k);expect(first.status).toBe(201);const receipt=await readJson(first);
     await json(`${path}/decision-review/conflicts`,f.reviewer.token,{status:'restricted',reference:'Fictional newly reported reviewer conflict after committed member acknowledgment.'},await version());
-    expect(await(await memberRequest(`${path}/decision`)).json()).toMatchObject({state:'unavailable'});
-    expect(await(await memberRequest(`${path}/acceptances`,f.member.token,input,v,k)).json()).toEqual(receipt);
+    expect(await readJson(await memberRequest(`${path}/decision`))).toMatchObject({state:'unavailable'});
+    expect(await readJson(await memberRequest(`${path}/acceptances`,f.member.token,input,v,k))).toEqual(receipt);
     expect((await memberRequest(`${path}/acceptances`,f.member.token,input,await version())).status).toBe(409);
     expect((await memberRequest(`${path}/decision-documents/${input.documentVersionId}`)).status).toBe(200);
     await changeMemberLink(owner,config.OIDC_ISSUER,{action:'revoke',linkId:f.member.linkId,expectedVersion:1,operatorReference:'Automated fictional test operator',reason:'Fictional member access revocation before transport replay.'});
@@ -100,8 +101,8 @@ describe('CL2 authenticated HTTP and actual owner services',()=>{
   });
   it('rejects stale review submissions and administrator lending actions while preserving exact command replay',async()=>{
     const path=`/applications/${f.appId}/decision-review`,state=await json(path),body={status:'clear',reference:'Actual fictional HTTP declaration.'},k=randomUUID();
-    const first=await request(`${path}/conflicts`,f.officer.token,body,state.version,k);expect(first.status).toBe(201);const receipt=await first.json();
-    expect(await (await request(`${path}/conflicts`,f.officer.token,body,state.version,k)).json()).toEqual(receipt);
+    const first=await request(`${path}/conflicts`,f.officer.token,body,state.version,k);expect(first.status).toBe(201);const receipt=await readJson(first);
+    expect(await readJson(await request(`${path}/conflicts`,f.officer.token,body,state.version,k))).toEqual(receipt);
     expect((await request(`${path}/conflicts`,f.officer.token,body,state.version)).status).toBe(412);
     expect((await request(`${path}/conflicts`,f.administrator.token,body,await version())).status).toBe(403);
     const other=await resetFixtures();expect((await request(path,other.officer.token)).status).toBe(404);

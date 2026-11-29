@@ -3,6 +3,10 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "engines": {
     "node": ">=24 <25"
   },
@@ -32,7 +36,7 @@
     "test:evaluation": "vitest run --config evaluation/synthetic/vitest.config.ts",
     "typecheck:evaluation": "tsc -p evaluation/synthetic/tsconfig.json --noEmit",
     "test:db": "docker compose -f infra/compose.test.yml up -d --wait",
-    "worker:dev": "tsx --tsconfig tsconfig.platform.json --env-file=.env apps/worker/src/main.ts",
+    "worker:dev": "tsx --tsconfig tsconfig.platform.json --env-file=.env apps/api/src/worker.ts",
     "ops:drill": "node infra/scripts/restore-drill.mjs",
     "staff:provision": "tsx --tsconfig tsconfig.platform.json --env-file=.env apps/api/scripts/provision-staff.ts",
     "test:keycloak": "node --env-file=.env infra/scripts/identity-walkthrough.mjs",
@@ -41,7 +45,7 @@
     "preview:setup": "tsx --tsconfig tsconfig.platform.json --env-file=.env apps/api/scripts/configure-preview.ts",
     "member:provision": "tsx --tsconfig tsconfig.platform.json --env-file=.env apps/api/scripts/provision-member.ts",
     "policy:publish": "tsx --tsconfig tsconfig.platform.json --env-file=.env apps/api/scripts/publish-credit-policy.ts",
-    "worker:build": "tsc -p tsconfig.platform.json --noEmit && esbuild --tsconfig=tsconfig.platform.json apps/worker/src/main.ts --bundle --platform=node --format=esm --packages=external --outfile=dist-worker/main.js",
+    "worker:build": "tsc -p tsconfig.platform.json --noEmit && esbuild --tsconfig=tsconfig.platform.json apps/api/src/worker.ts --bundle --platform=node --format=esm --packages=external --outfile=dist-worker/main.js",
     "evidence:retire": "tsx --tsconfig tsconfig.platform.json --env-file=.env apps/api/scripts/retire-evidence.ts",
     "security:check": "npm audit --omit=dev --audit-level=high",
     "test:build-context": "node infra/scripts/verify-build-context.mjs",

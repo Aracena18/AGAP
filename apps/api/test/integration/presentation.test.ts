@@ -1,3 +1,4 @@
+import { readJson } from '../support/http.js';
 import { randomUUID } from 'node:crypto';
 import type { INestApplication } from '@nestjs/common';
 import { afterAll,beforeAll,beforeEach,describe,expect,it } from 'vitest';
@@ -17,7 +18,7 @@ beforeEach(async()=>{current.LOCAL_PRESENTATION_MODE=true;await resetFixtures();
 afterAll(async()=>{await app?.close();config.OIDC_ISSUER=originalIssuer;});
 async function open(member=false,cookie?:string){
   const response=await fetch(`${base}/api/v1/${member?'member/':''}session`,{headers:cookie?{Cookie:cookie}:{}});
-  return {response,cookie:response.headers.getSetCookie()[0]?.split(';')[0],body:await response.json()};
+  return {response,cookie:response.headers.getSetCookie()[0]?.split(';')[0],body:await readJson(response)};
 }
 
 it('is opt-in and rejects public, real-record, non-development and non-loopback bindings',()=>{
@@ -46,9 +47,9 @@ it('keeps CSRF, fresh MFA and staff/member principal separation enforced',async(
   const path=`${base}/api/v1/staff/${fixture.staffId}/revocations`;
   const headers={Cookie:staff.cookie!,Origin:base,'Content-Type':'application/json','If-Match':'"1"','Idempotency-Key':randomUUID()};
   const noCsrf=await fetch(path,{method:'POST',headers,body:JSON.stringify({reason:'Fictional check'})});
-  expect(await noCsrf.json()).toMatchObject({error:{code:'csrf_failed'}});
+  expect(await readJson(noCsrf)).toMatchObject({error:{code:'csrf_failed'}});
   const noMfa=await fetch(path,{method:'POST',headers:{...headers,'X-CSRF-Token':staff.body.csrfToken},body:JSON.stringify({reason:'Fictional check'})});
-  expect(await noMfa.json()).toMatchObject({error:{code:'fresh_mfa_required'}});
+  expect(await readJson(noMfa)).toMatchObject({error:{code:'fresh_mfa_required'}});
   expect((await fetch(`${base}/api/v1/member/me`,{headers:{Cookie:staff.cookie!.replace('agap_session=','agap_member_session=')}})).status).toBe(401);
   expect((await fetch(`${base}/api/v1/staff`,{headers:{Cookie:member.cookie!.replace('agap_member_session=','agap_session=')}})).status).toBe(401);
 });

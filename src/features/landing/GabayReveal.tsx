@@ -2,9 +2,9 @@ import { Fragment, lazy, Suspense, useCallback, useEffect, useRef, useState, typ
 import { Link } from 'react-router-dom';
 import { ArrowForward, CompareArrows, FindInPage, CalendarToday, Description } from '../../shared/icons';
 import { Button } from '../../shared/ui';
-import gabay from '../../../design-library/assets/gabay/gabay-front-display.webp';
-import gabaySmall from '../../../design-library/assets/gabay/gabay-front-400.webp';
-import gabayMedium from '../../../design-library/assets/gabay/gabay-front-800.webp';
+import gabay from '../../assets/gabay/gabay-front-display.webp';
+import gabaySmall from '../../assets/gabay/gabay-front-400.webp';
+import gabayMedium from '../../assets/gabay/gabay-front-800.webp';
 import styles from './LandingPage.module.css';
 
 const features = [

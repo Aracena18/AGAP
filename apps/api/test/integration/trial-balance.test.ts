@@ -1,3 +1,4 @@
+import { readJson } from '../support/http.js';
 import { randomUUID } from 'node:crypto';
 import type { TransactionContext } from '../../../../packages/contracts/src/ports.js';
 import type { INestApplication } from '@nestjs/common';
@@ -21,7 +22,7 @@ async function call(path = '/accounting/trial-balances', options: {
 } = {}) { const token = options.token ?? f.token, headers: Record<string, string> = { Cookie: `agap_session=${token}`, Origin: config.PUBLIC_ORIGIN }; if (options.body !== undefined)
     headers['Content-Type'] = 'application/json'; if (options.key)
     headers['Idempotency-Key'] = options.key; if (options.csrf !== false)
-    headers['X-CSRF-Token'] = new IdentityService(identityPool, config).csrfToken(token); const response = await fetch(base + '/api/v1' + path, { method: options.method ?? 'GET', headers, body: options.body === undefined ? undefined : JSON.stringify(options.body) }); return { status: response.status, body: await response.json() }; }
+    headers['X-CSRF-Token'] = new IdentityService(identityPool, config).csrfToken(token); const response = await fetch(base + '/api/v1' + path, { method: options.method ?? 'GET', headers, body: options.body === undefined ? undefined : JSON.stringify(options.body) }); return { status: response.status, body: await readJson(response) }; }
 async function post(amount: number, date = '2026-11-03') { return uow.run(f.authorizer, tx => f.ledger.post(tx, { sourceEventId: randomUUID(), postingKind: 'repayment', postingRuleVersionId: f.policy.repaymentRuleId, effectiveDate: date, currency: 'PHP', reversalOfJournalId: null, lines: [{ accountId: f.policy.cashAccountId, side: 'debit', amountCentavos: amount }, { accountId: f.policy.principalAccountId, side: 'credit', amountCentavos: amount }] })); }
 describe('immutable authorized posted trial balances', () => {
     it('uses one real snapshot across a concurrent posting and stores only an ID receipt', async () => { await post(100); let posted = false; const service = new TrialBalanceService({ run: (actor, work) => f.snapshot.run(actor, tx => { const proxy: TransactionContext = { actor: tx.actor, query: async <Row extends Record<string, unknown>>(sql: string, values?: readonly unknown[]) => { const result = await tx.query<Row>(sql, values); if (!posted && sql.includes('WITH aggregates AS')) {

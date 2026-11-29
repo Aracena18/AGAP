@@ -1,3 +1,4 @@
+import { readJson } from '../support/http.js';
 import {randomUUID} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import type {INestApplication} from '@nestjs/common';
@@ -21,7 +22,7 @@ async function call(path:string,options:{method?:string;body?:unknown;key?:strin
  const token=options.token??f.officer.token,headers:Record<string,string>={Cookie:`${options.member?'agap_member_session':'agap_session'}=${token}`,Origin:config.PUBLIC_ORIGIN};
  if(options.body!==undefined)headers['Content-Type']='application/json';if(options.key)headers['Idempotency-Key']=options.key;if(options.version!==undefined)headers['If-Match']=`"${options.version}"`;
  if(options.csrf!==false)headers['X-CSRF-Token']=new IdentityService(identityPool,config).csrfToken(token);
- const response=await fetch(`${base}/api/v1${path}`,{method:options.method??'GET',headers,body:options.body===undefined?undefined:JSON.stringify(options.body)});return {status:response.status,body:await response.json()};
+ const response=await fetch(`${base}/api/v1${path}`,{method:options.method??'GET',headers,body:options.body===undefined?undefined:JSON.stringify(options.body)});return {status:response.status,body:await readJson(response)};
 }
 async function request(){
  const monitoring=new MonitoringService(uow,new LoanReads(uow)),members=new PostgresMemberUnitOfWork(runtimePool);

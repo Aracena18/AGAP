@@ -1,3 +1,4 @@
+import { readJson } from '../support/http.js';
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from 'vitest';
 import type { INestApplication } from '@nestjs/common';
 import { createApp } from '../../src/app.js';
@@ -29,7 +30,7 @@ it('keeps staff/member counters shared across replicas and reports the remaining
   expect(limited.status).toBe(429);
   expect(Number(limited.headers.get('Retry-After'))).toBeGreaterThan(0);
   expect(Number(limited.headers.get('Retry-After'))).toBeLessThanOrEqual(60);
-  expect((await limited.json()).error.code).toBe('login_rate_limited');
+  expect((await readJson(limited)).error.code).toBe('login_rate_limited');
   expect((await login(proxyUrl,'203.0.113.9')).status).toBe(302);
   expect(IdentityService.prototype.beginLogin).toHaveBeenCalledTimes(3);
   expect((await owner.query('SELECT attempts FROM identity.login_limits ORDER BY attempts')).rows).toEqual([{attempts:1},{attempts:3}]);

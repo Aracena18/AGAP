@@ -3,7 +3,7 @@ import { AgapClient } from './index.js';
 
 describe('additive reporting query compatibility', () => {
   it('retains existing queue and financial-list RequestOptions calls', async () => {
-    const fetcher = vi.fn(async (url: RequestInfo | URL) => new Response(JSON.stringify({
+    const fetcher = vi.fn(async (url: Parameters<typeof fetch>[0]) => new Response(JSON.stringify({
       items: [], nextCursor: null, ...(String(url).includes('/review-queue') ? { asOf: '2026-11-05T00:00:00Z' } : {}),
     }), { status: 200 }));
     const client = new AgapClient('/api/v1', fetcher), controller = new AbortController();

@@ -45,6 +45,10 @@ export default tseslint.config(
             group: ['**/features/access/useCommand*', '**/features/access/usePage*', '**/features/access/useUnsavedChanges*'],
             message: 'Shared workspace hooks live in src/shared/hooks/.',
           },
+          {
+            group: ['**/design-library/**'],
+            message: 'Frontend code must not import from design-library/. Place runtime assets in src/assets/ or public/.',
+          },
         ],
       }],
     },

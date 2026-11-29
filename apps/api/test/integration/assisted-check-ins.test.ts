@@ -1,3 +1,4 @@
+import { readJson } from '../support/http.js';
 import {randomUUID} from 'node:crypto';
 import type {INestApplication} from '@nestjs/common';
 import {afterAll,beforeAll,beforeEach,describe,expect,it,vi} from 'vitest';
@@ -26,7 +27,7 @@ async function call(path:string,o:{method?:string;body?:unknown;key?:string;vers
  const token=o.token??member.token,headers:Record<string,string>={Cookie:`${o.staff?'agap_session':'agap_member_session'}=${token}`,Origin:config.PUBLIC_ORIGIN};
  if(o.body!==undefined)headers['Content-Type']='application/json';if(o.key)headers['Idempotency-Key']=o.key;if(o.version)headers['If-Match']=`"${o.version}"`;
  if(o.csrf!==false)headers['X-CSRF-Token']=new IdentityService(identityPool,config).csrfToken(token);
- const r=await fetch(`${base}/api/v1${path}`,{method:o.method??'GET',headers,body:o.body===undefined?undefined:JSON.stringify(o.body)});return{status:r.status,body:await r.json()};
+ const r=await fetch(`${base}/api/v1${path}`,{method:o.method??'GET',headers,body:o.body===undefined?undefined:JSON.stringify(o.body)});return{status:r.status,body:await readJson(r)};
 }
 const staff=(token=f.officer.token)=>({staff:true,token});
 async function prepare(key=randomUUID()){const r=await call(`/support-requests/${source}/assisted-check-ins`,{...staff(),method:'POST',body:content(),version:2,key});expect(r.status).toBe(201);return r.body as {id:string;version:number;state:string;resultingRequestId:string|null};}

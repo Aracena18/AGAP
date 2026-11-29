@@ -1,3 +1,4 @@
+import { readJson } from '../support/http.js';
 import {randomUUID} from 'node:crypto';
 import type {INestApplication} from '@nestjs/common';
 import {afterAll,beforeAll,beforeEach,describe,expect,it,vi} from 'vitest';
@@ -21,7 +22,7 @@ beforeEach(async()=>{f=await resetFixtures();member=await memberFixture(f.office
 afterAll(async()=>{await Promise.all([app?.close(),changed?.close()]);await closePools();});
 async function call(path:string,o:{method?:string;body?:unknown;key?:string;token?:string;staff?:boolean;target?:string;csrf?:boolean}={}){
  const token=o.token??member.token,headers:Record<string,string>={Cookie:`${o.staff?'agap_session':'agap_member_session'}=${token}`,Origin:config.PUBLIC_ORIGIN};if(o.body!==undefined)headers['Content-Type']='application/json';if(o.key)headers['Idempotency-Key']=o.key;if(o.csrf!==false)headers['X-CSRF-Token']=new IdentityService(identityPool,config).csrfToken(token);
- const r=await fetch(`${o.target??base}/api/v1${path}`,{method:o.method??'GET',headers,body:o.body===undefined?undefined:JSON.stringify(o.body)});return{status:r.status,body:await r.json()};
+ const r=await fetch(`${o.target??base}/api/v1${path}`,{method:o.method??'GET',headers,body:o.body===undefined?undefined:JSON.stringify(o.body)});return{status:r.status,body:await readJson(r)};
 }
 const source=(request=id,o:Parameters<typeof call>[1]={})=>call(`/member/support-requests/${request}/correction-source`,o);
 const correct=(request=id,key=randomUUID(),body:unknown=correction(),target=base)=>call(`/member/support-requests/${request}/corrections`,{method:'POST',body,key,target});

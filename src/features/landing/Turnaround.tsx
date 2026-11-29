@@ -1,11 +1,11 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { motion, useTransform, type MotionValue } from 'motion/react';
-import front from '../../../design-library/assets/gabay/gabay-front-display.webp';
-import quarterRight from '../../../design-library/assets/gabay/turnaround/gabay-three-quarter-right.webp';
-import right from '../../../design-library/assets/gabay/turnaround/gabay-profile-right.webp';
-import back from '../../../design-library/assets/gabay/turnaround/gabay-back.webp';
-import left from '../../../design-library/assets/gabay/turnaround/gabay-profile-left.webp';
-import quarterLeft from '../../../design-library/assets/gabay/turnaround/gabay-three-quarter-left.webp';
+import front from '../../assets/gabay/gabay-front-display.webp';
+import quarterRight from '../../assets/gabay/turnaround/gabay-three-quarter-right.webp';
+import right from '../../assets/gabay/turnaround/gabay-profile-right.webp';
+import back from '../../assets/gabay/turnaround/gabay-back.webp';
+import left from '../../assets/gabay/turnaround/gabay-profile-left.webp';
+import quarterLeft from '../../assets/gabay/turnaround/gabay-three-quarter-left.webp';
 import styles from './LandingPage.module.css';
 
 const views = [

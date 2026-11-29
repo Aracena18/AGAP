@@ -1,3 +1,4 @@
+import { readJson } from '../support/http.js';
 import {randomUUID} from 'node:crypto';
 import type {INestApplication} from '@nestjs/common';
 import {afterAll,beforeAll,beforeEach,describe,expect,it,vi} from 'vitest';
@@ -16,7 +17,7 @@ beforeAll(async()=>{await prepareDatabase();app=await createApp(config);await ap
 beforeEach(async()=>{f=await resetFixtures();member=await memberFixture(f.officer.actor);other=await memberFixture(f.officer.actor);foreign=await memberFixture(f.other.actor);});
 afterAll(async()=>{await app?.close();await closePools();});
 async function page(query='',token=member.token,cookie='agap_member_session'){
- const response=await fetch(`${base}/api/v1/member/support-history${query}`,{headers:{Cookie:`${cookie}=${token}`}});return{status:response.status,body:await response.json()};
+ const response=await fetch(`${base}/api/v1/member/support-history${query}`,{headers:{Cookie:`${cookie}=${token}`}});return{status:response.status,body:await readJson(response)};
 }
 async function populate(count:number,person=member){return members.run(person.actor,async tx=>{
  const rows=[];for(let i=0;i<count;i++)rows.push(await monitoring.submit(tx,{loanId:null,message:`Fictional member history request ${i+1}.`,contactPreference:'portal',sharingConfirmed:true,noticeVersion:config.PRIVACY_NOTICE_VERSION,checkIn:{canMeetEssentials:'unavailable',borrowedToRepay:'declined',financialStrain:'reported'}},randomUUID()));return rows;

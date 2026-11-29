@@ -3,6 +3,11 @@
 FROM node:24-bookworm
 WORKDIR /app
 COPY package*.json ./
+COPY apps/api/package.json ./apps/api/package.json
+COPY packages/domain/package.json ./packages/domain/package.json
+COPY packages/finance/package.json ./packages/finance/package.json
+COPY packages/contracts/package.json ./packages/contracts/package.json
+COPY packages/api-client/package.json ./packages/api-client/package.json
 RUN npm ci --no-audit --no-fund
 COPY . .
 RUN npm run contracts:check && npm run build && npm run api:build && npm run worker:build

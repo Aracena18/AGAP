@@ -1,10 +1,10 @@
 import { setTimeout } from 'node:timers/promises';
-import { createPool } from '../../api/src/platform/database.js';
-import { EvidenceWorker } from '../../api/src/modules/evidence/processing-worker.js';
-import { ClamScanner,NativeTextExtractor } from '../../api/src/modules/evidence/document-processing.js';
-import { documentStore,requireRelease } from '../../api/src/modules/evidence/configure.js';
-import { QwenAdapter } from '../../api/src/modules/ai/qwen-adapter.js';
-import { DatabaseWorker,type WorkHandler } from '../../api/src/platform/worker.js';
+import { createPool } from './platform/database.js';
+import { EvidenceWorker } from './modules/evidence/processing-worker.js';
+import { ClamScanner,NativeTextExtractor } from './modules/evidence/document-processing.js';
+import { documentStore,requireRelease } from './modules/evidence/configure.js';
+import { QwenAdapter } from './modules/ai/qwen-adapter.js';
+import { DatabaseWorker,type WorkHandler } from './platform/worker.js';
 if(!process.env.WORKER_DATABASE_URL||!process.env.WORKER_ORGANIZATION_ID)throw new Error('Worker requires dedicated credentials and one explicit organization.');
 const pool=createPool(process.env.WORKER_DATABASE_URL);
 // Module owners register reviewed consumers here through Robert. Empty is
