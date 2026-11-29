@@ -1,6 +1,6 @@
 /** Fictional upstream producers and accounting configuration only. Never registered. */
 import { randomUUID } from 'node:crypto';
-import { owner, uow } from '../../../../test/database.js';
+import { owner, uow } from '../../../../test/support/database.js';
 import { AccountingService } from '../../accounting/accounting.service.js';
 import { ApiError, notFound } from '../../../platform/errors.js';
 import { MoneyService, type MoneyPorts } from '../money.service.js';

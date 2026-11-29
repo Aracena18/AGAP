@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { beforeAll, beforeEach, afterAll, describe, it, expect } from 'vitest';
 import type { PostingPort, UnitOfWork } from '../../../../../packages/contracts/src/ports.js';
-import { owner, uow, resetFixtures, prepareDatabase, closePools } from '../../../test/database.js';
+import { owner, uow, resetFixtures, prepareDatabase, closePools } from '../../../test/support/database.js';
 import { migrationDirectories } from '../../platform/migrate.js';
 import { MoneyService } from './money.service.js';
 import { MoneyRepository } from './money.repository.js';

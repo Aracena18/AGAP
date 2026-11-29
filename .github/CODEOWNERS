@@ -1,7 +1,64 @@
-# Integration owner reviews shared contracts, visual tokens and configuration.
+# Default / integration owner reviews shared contracts, visual tokens, app shell, and build config.
 * @Aracena18
-/src/domain/types.ts @Aracena18
-/src/styles/ @Aracena18
-/src/app/ @Aracena18
-/src/demo/ @Aracena18
+
+# Shared packages & root configuration (Robert — integration owner)
 /package*.json @Aracena18
+/tsconfig*.json @Aracena18
+/eslint.config.js @Aracena18
+/vite.config.ts @Aracena18
+/playwright.config.ts @Aracena18
+/Assignment.md @Aracena18
+/infra/ @Aracena18
+/packages/domain/ @Aracena18
+/packages/contracts/ @Aracena18
+/packages/api-client/ @Aracena18
+
+# Web app shared core & Robert-owned features
+/apps/coop-site/ @Aracena18
+/apps/web/package.json @Aracena18
+/apps/web/vite.config.ts @Aracena18
+/apps/web/index.html @Aracena18
+/apps/web/public/ @Aracena18
+/apps/web/src/app/ @Aracena18
+/apps/web/src/domain/ @Aracena18
+/apps/web/src/demo/ @Aracena18
+/apps/web/src/shared/ @Aracena18
+/apps/web/src/styles/ @Aracena18
+/apps/web/src/assets/ @Aracena18
+/apps/web/src/features/landing/ @Aracena18
+/apps/web/src/features/access/ @Aracena18
+/apps/web/src/features/members/ @Aracena18
+/apps/web/src/features/applications/ @Aracena18
+/apps/web/src/features/member-portal/ @Aracena18
+
+# API platform & identity (Robert)
+/apps/api/src/platform/ @Aracena18
+/apps/api/src/http/ @Aracena18
+/apps/api/src/modules/identity/ @Aracena18
+/apps/api/src/modules/member-portal/ @Aracena18
+/apps/api/src/modules/applications/ @Aracena18
+
+# Finance, evidence, comparison, and priority reviews (Aaron)
+/packages/finance/ @aaronjalapon
+/apps/api/src/modules/evidence/ @aaronjalapon
+/apps/api/src/modules/ai/ @aaronjalapon
+/apps/api/src/modules/reviews/ @aaronjalapon
+/apps/web/src/features/evidence/ @aaronjalapon
+/apps/web/src/features/comparison/ @aaronjalapon
+/apps/web/src/features/reviews/ @aaronjalapon
+
+# Decisions, loan servicing, pilot, and model assets (Benedict)
+/apps/api/src/modules/decisions/ @joohhhnnnny
+/apps/api/src/modules/servicing/ @joohhhnnnny
+/apps/api/src/modules/pilot/ @joohhhnnnny
+/apps/web/src/features/decision/ @joohhhnnnny
+/apps/web/src/features/loans/ @joohhhnnnny
+/apps/web/src/features/_experimental/pilot/ @joohhhnnnny
+/models/qwen/ @joohhhnnnny
+
+# Accounting, monitoring, and synthetic evaluation (Earl)
+/apps/api/src/modules/accounting/ @earljonas
+/apps/api/src/modules/monitoring/ @earljonas
+/apps/web/src/features/accounting/ @earljonas
+/apps/web/src/features/monitoring/ @earljonas
+/evaluation/ @earljonas

@@ -1,7 +1,7 @@
 import { mkdir } from 'node:fs/promises';
 import { expect,test,type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { createDemoCases } from '../src/demo/cases';
+import { createDemoCases } from '../apps/web/src/demo/cases';
 import { signInStaff } from './staff-session';
 
 async function capture(page:Page,name:string){if(process.env.AGAP_CARD_SCREENSHOTS){await mkdir('docs/screenshots/ui-card-refinement',{recursive:true});await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:`docs/screenshots/ui-card-refinement/${name}.png`,fullPage:true});}}

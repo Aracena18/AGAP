@@ -71,6 +71,10 @@ Before real lending, complete approved product/rate/fee/day-count/rounding/alloc
 
 The initial product family is PHP fixed-term installment lending. Revolving credit, foreign currency, and deposit-taking require separate specifications. Payment providers and external notification channels require their own access, costs, and operating evidence. No reduced-default or improved-wellbeing claim is established by synthetic examples or test results.
 
+## Planned cooperative public website
+
+The user confirms a commercial website for DCCPEC (Davao Coca-Cola Plant Employees Cooperative) alongside AGAP's product landing, under the intended full hostname `dccpec.agap.software`. Release one publishes approved cooperative information/contact details and member/staff links into the existing authenticated portal; inquiry forms, public membership onboarding and CMS are outside this release. The [implementation plan](AGAP_Cooperative_Website_Plan.md) proposes a separate public frontend/deployment and preserves the current product landing, identity, member linkage, financial authority and production gates. Public copy/branding, domain configuration, hosting and institutional acceptance remain pending; no new website, membership enrollment service or accepted design is implemented by the plan. `design.md` remains the sole UI authority.
+
 ## Prepared recording and current extensions
 
 The [two-minute walkthrough](AGAP_Demo_Walkthrough.md) uses an explicitly prepared fictional application, stored files with actual file-check status, saved source-bound answers, and deterministic baseline/repair scenarios. An officer saves a recommendation through the existing transaction; the member refreshes to see the saved proposed terms awaiting a separate authorized decision. Earlier takes, recommendations, and statements remain preserved.

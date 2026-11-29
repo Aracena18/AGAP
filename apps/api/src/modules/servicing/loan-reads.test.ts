@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import type { ActorContext, MemberActorContext, QueryResult, TransactionContext } from '../../../../../packages/contracts/src/ports.js';
-import { owner, ownerUrl, runtimePool, uow, resetFixtures, prepareDatabase, closePools } from '../../../test/database.js';
+import { owner, ownerUrl, runtimePool, uow, resetFixtures, prepareDatabase, closePools } from '../../../test/support/database.js';
 import { createPool, PostgresUnitOfWork } from '../../platform/database.js';
 import { PostgresMemberUnitOfWork } from '../../platform/member-database.js';
 import { migrationDirectories } from '../../platform/migrate.js';

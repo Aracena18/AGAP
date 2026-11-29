@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 
 const directory = await mkdtemp(join(tmpdir(), 'agap-build-context-'));
 const context = join(directory, 'context'), output = join(directory, 'output');
-const included = ['package.json', 'package-lock.json', '.env.example', 'apps/api/src/public.ts', 'packages/contracts/openapi.json', 'models/qwen/model_manifest.json', 'models/qwen/service/finding.schema.json'];
+const included = ['package.json', 'package-lock.json', '.env.example', 'apps/api/package.json', 'apps/api/src/public.ts', 'apps/web/package.json', 'apps/coop-site/package.json', 'packages/domain/package.json', 'packages/contracts/openapi.json', 'models/qwen/model_manifest.json', 'models/qwen/service/finding.schema.json'];
 const excluded = ['.env', '.git/config', '.aws/credentials', '.worktrees/other/.env', '.backups/snapshot', 'backups/database.dump',
   'private-documents/source.pdf', 'output/research.json', 'docs/DCCPEC-Docs/private.pdf', 'docs/notes.md',
   'models/qwen/base_model/weights', 'models/qwen/adapter/weights', 'models/qwen/datasets/data.json', 'models/qwen/notebooks/notebook.ipynb',

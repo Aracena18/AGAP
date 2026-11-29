@@ -1,7 +1,7 @@
 import { mkdir } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { createDemoCases } from '../src/demo/cases';
+import { createDemoCases } from '../apps/web/src/demo/cases';
 import { signInStaff } from './staff-session';
 
 for (const ambiguity of ['source', 'fact'] as const) {

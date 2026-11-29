@@ -15,13 +15,13 @@ try {
   const context = await browser.newContext({ viewport: { width: 1366, height: 850 }, colorScheme: 'light', reducedMotion: 'reduce' });
   await context.addCookies([{ name: 'agap_session', value: fixture.administrator, url: url.origin, httpOnly: true, sameSite: 'Lax' }]);
   const page = await context.newPage();
-  await mkdir('public/landing', { recursive: true });
+  await mkdir('apps/web/public/landing', { recursive: true });
   async function capture(name, locator) {
     await page.evaluate(() => document.fonts.ready);
     if (locator) await locator.evaluate(element => window.scrollTo({ top: element.getBoundingClientRect().top + window.scrollY - 100 }));
-    const png = `public/landing/${name}.png`;
+    const png = `apps/web/public/landing/${name}.png`;
     await page.screenshot({ path: png });
-    await run('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-i', png, '-quality', '88', `public/landing/${name}.webp`]);
+    await run('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-i', png, '-quality', '88', `apps/web/public/landing/${name}.webp`]);
     await unlink(png);
   }
   await page.goto(`${url.origin}/#/applications/AG-001/evidence`);

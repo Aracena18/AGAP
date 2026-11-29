@@ -77,8 +77,8 @@ SHA256. The operator mount saves this file in the generated private directory.
 Never register the test producer fixtures.
 
 ```bash
-docker compose --env-file /home/agappilot/agap-private-runtime/compose.env -f infra/azure/pilot/compose.yml run --rm operator apps/api/src/modules/pilot/operator.ts --prepare /private-pilot/setup.json
-docker compose --env-file /home/agappilot/agap-private-runtime/compose.env -f infra/azure/pilot/compose.yml run --rm operator apps/api/src/modules/pilot/operator.ts --publish /private-pilot/setup.json --sha256 ACTUAL_PRINTED_DIGEST
+docker compose --env-file /home/agappilot/agap-private-runtime/compose.env -f infra/azure/pilot/compose.yml run --rm operator apps/api/scripts/configure-pilot.ts --prepare /private-pilot/setup.json
+docker compose --env-file /home/agappilot/agap-private-runtime/compose.env -f infra/azure/pilot/compose.yml run --rm operator apps/api/scripts/configure-pilot.ts --publish /private-pilot/setup.json --sha256 ACTUAL_PRINTED_DIGEST
 ```
 
 Then start `qwen`, wait for authenticated `/readyz`, and start

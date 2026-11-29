@@ -1,0 +1,14 @@
+{
+  "name": "@agap/contracts",
+  "private": true,
+  "version": "0.4.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "dependencies": {
+    "@agap/domain": "*",
+    "zod": "^4.6.7"
+  }
+}
