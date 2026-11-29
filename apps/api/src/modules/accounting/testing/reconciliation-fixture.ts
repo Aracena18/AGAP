@@ -1,11 +1,11 @@
 /** Fictional test producers only; never imported by application startup. */
 import { randomBytes } from 'node:crypto';
-import { owner,uow } from '../../../../test/database.js';
+import { owner,uow } from '../../../../test/support/database.js';
 import { tokenHash } from '../../identity/identity.service.js';
 import { seedMoneyFixture,moneyPorts } from '../../servicing/testing/money-db-fixture.js';
 import { LoanReads } from '../../servicing/loan-reads.js';
 import { PostgresUnitOfWork } from '../../../platform/database.js';
-import { runtimePool } from '../../../../test/database.js';
+import { runtimePool } from '../../../../test/support/database.js';
 import { ReconciliationService } from '../reconciliation.service.js';
 
 export async function prepareReconciliationFixtures(){

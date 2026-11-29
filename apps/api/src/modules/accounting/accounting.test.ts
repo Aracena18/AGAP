@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
 import type { ActorContext } from '../../../../../packages/contracts/src/ports.js';
 import { migrationDirectories } from '../../platform/migrate.js';
-import { owner, runtimePool, uow, prepareDatabase, resetFixtures, closePools } from '../../../test/database.js';
+import { owner, runtimePool, uow, prepareDatabase, resetFixtures, closePools } from '../../../test/support/database.js';
 import { AccountingService, lockPostingPeriod, type PostingRequest } from './accounting.service.js';
 
 const service = new AccountingService();

@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { afterAll,beforeAll,beforeEach,describe,expect,it } from 'vitest';
 import type { ActorContext,TransactionContext,UnitOfWork } from '../../../../../packages/contracts/src/ports.js';
-import { owner,uow,prepareDatabase,resetFixtures,closePools } from '../../../test/database.js';
+import { owner,uow,prepareDatabase,resetFixtures,closePools } from '../../../test/support/database.js';
 import { ApiError } from '../../platform/errors.js';
 import { LedgerReader,requireReportingSnapshot } from './ledger-reader.js';
 import { ReconciliationService } from './reconciliation.service.js';

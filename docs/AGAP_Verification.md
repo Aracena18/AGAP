@@ -2,6 +2,17 @@
 
 **Submission reference: 6 November 2026, Asia/Manila.** Historical application results retain their original implementation dates. The documentation cleanup did not rerun application, database, browser, cloud, or GPU tests. The subsequent Vercel deployment has its own evidence below; it records no institutional or independent model acceptance.
 
+## Phase 2 backend modularization and operational hygiene — 29 November 2026
+
+OPS-STRUCT-03, user-authorized Phase 2 execution on isolated `refactor/phase2-backend-modularization` from `7051b2f`. Modularized the API composition root and standardized backend operational hygiene with zero behavioral, route, auth, migration-checksum, or public schema changes:
+
+- Extracted shared HTTP request/actor helpers, error filter, middleware pipeline, and `SystemController` into `apps/api/src/http/`, split `AuthController`, `StaffController`, `MembersController`, and `ApplicationsController` into their owning modules, added NestJS `DynamicModule` wrappers for all 11 backend modules (`IdentityModule`, `MembersModule`, `ApplicationsModule`, `MemberPortalModule`, `EvidenceModule`, `DecisionsModule`, `ServicingModule`, `AccountingModule`, `MonitoringModule`, `ReviewsModule`, `PilotModule`), and refactored `apps/api/src/app.ts` into a pure composition root.
+- Added `.gitattributes` (`*.sql text eol=lf`) to `apps/api/src/platform/migrations/` and `apps/api/src/modules/reviews/migrations/`, and added `apps/api/src/platform/migrations.test.ts` enforcing LF-only SQL, `.gitattributes` pinning, `NNN-kebab-case.sql` naming, and unique sequence prefixes for future migrations while preserving all existing SQL file paths and SHA-256 checksums untouched.
+- Relocated `apps/api/src/modules/pilot/operator.ts` to `apps/api/scripts/configure-pilot.ts` and updated `package.json` (`pilot:configure`) and [the Azure pilot guide](../infra/azure/pilot/README.md).
+- Organized `apps/api/test/` into `apps/api/test/support/` (17 fixtures/harnesses/browser servers) and `apps/api/test/integration/` (40 suites), updating internal imports, module test imports, `playwright.config.ts`, and `tests/pilot-lifecycle.spec.ts`.
+
+Local verification passed under Node 24.12.0 and disposable test PostgreSQL containers: `npm run test:local` (**19 passed**), `npm run lint` (0 errors), `npm run contracts:check`, `npm run build`, `npm run api:build`, `npm run worker:build`, `npm test` (**25 files, 278 passed**), `npm run test:platform` (**65 files, 892 passed**, including `apps/api/src/platform/migrations.test.ts`), `npm run typecheck:evaluation` and `npm run test:evaluation` (**5 files, 109 passed**), `npm run test:e2e` (**149 passed, 4 existing skips**), and `npm run test:build-context` (7 required synthetic inputs retained; 25 private/local inputs excluded). No UI rules changed, so existing screenshots remain valid. `graft` and `graphify` are unavailable on this host; no graph refresh is claimed.
+
 ## Phase 1 dependency-boundary refactor — 28 November 2026
 
 OPS-STRUCT-02, user-authorized Phase 1 execution on isolated `refactor/phase1-dependency-boundaries` from `0912a8a`. Eliminated structural dependency inversions with zero behavioral, arithmetic, or public schema changes:
