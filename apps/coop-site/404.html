@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#9e1b1b" />
+    <title>Page Not Found · DCCPEC Multipurpose Cooperative</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="site-brand" href="/">
+          <img
+            class="site-brand-seal"
+            src="/src/assets/dccpec-logo-128.webp"
+            alt=""
+            width="44"
+            height="44"
+          />
+          <span class="site-brand-text">
+            <span class="site-brand-name">DCCPEC MPC</span>
+            <span class="site-brand-sub">Davao City · Since 1956</span>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+            aria-expanded="false"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z" />
+            </svg>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="/">Home</a></li>
+            <li><a href="/membership/">Membership</a></li>
+            <li><a href="/#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="container" style="max-inline-size: 40rem;">
+        <span class="pill">404 · Page Not Found</span>
+        <h1 id="main-content" class="hero-title" tabindex="-1">We couldn’t find that page.</h1>
+        <p class="hero-lead">
+          The page you requested is unavailable or has moved. Return to our cooperative home page,
+          membership guide, or authenticated AGAP member portal below.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/">Return Home</a>
+          <a class="btn btn-secondary" href="/membership/">Membership Guide</a>
+          <a
+            class="btn btn-secondary"
+            href="https://www.agap.software/#/member"
+            data-portal-path="/#/member"
+          >
+            Member Portal
+          </a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

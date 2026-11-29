@@ -14,6 +14,7 @@
 /packages/api-client/ @Aracena18
 
 # Web app shared core & Robert-owned features
+/apps/coop-site/ @Aracena18
 /apps/web/package.json @Aracena18
 /apps/web/vite.config.ts @Aracena18
 /apps/web/index.html @Aracena18
