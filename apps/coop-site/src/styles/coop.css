@@ -455,6 +455,60 @@ a:hover {
   border-block: 1px solid var(--coop-line);
 }
 
+.section-heritage {
+  position: relative;
+  isolation: isolate;
+  background-color: #261614;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgb(26 16 14 / 0.80) 0%,
+      rgb(46 18 16 / 0.66) 42%,
+      rgb(26 16 14 / 0.82) 100%
+    ),
+    url('/dccpec-site-1200.webp');
+  background-image:
+    linear-gradient(
+      180deg,
+      rgb(26 16 14 / 0.80) 0%,
+      rgb(46 18 16 / 0.66) 42%,
+      rgb(26 16 14 / 0.82) 100%
+    ),
+    image-set(
+      url('/dccpec-site-1200.webp') type('image/webp') 1x,
+      url('/dccpec-site.webp') type('image/webp') 2x
+    );
+  background-size: cover;
+  background-position: center 28%;
+  background-repeat: no-repeat;
+  border-block: 1px solid var(--coop-line-strong);
+}
+
+.section-heritage .eyebrow {
+  color: #f9d483;
+}
+
+.section-heritage .section-title {
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgb(15 8 6 / 0.35);
+}
+
+.section-heritage .section-lead {
+  color: #f5ece6;
+}
+
+.section-heritage .card,
+.section-heritage .timeline-item {
+  background: rgb(255 255 255 / 0.94);
+  backdrop-filter: blur(8px);
+  border-color: rgb(255 255 255 / 0.45);
+  box-shadow: 0 18px 40px rgb(15 8 6 / 0.26);
+}
+
+.section-heritage .card-muted {
+  background: rgb(250 245 237 / 0.95);
+}
+
 .section-white {
   background: var(--coop-surface);
   border-block: 1px solid var(--coop-line);
@@ -1116,6 +1170,16 @@ a:hover {
   .site-menu[popover] {
     border: 1px solid ButtonText;
   }
+  .section-heritage {
+    background-image: none;
+    background-color: Canvas;
+  }
+  .section-heritage .eyebrow,
+  .section-heritage .section-title,
+  .section-heritage .section-lead {
+    color: CanvasText;
+    text-shadow: none;
+  }
 }
 
 @media print {
@@ -1126,6 +1190,16 @@ a:hover {
   }
   body {
     background: #ffffff;
+  }
+  .section-heritage {
+    background-image: none;
+    background-color: #ffffff;
+  }
+  .section-heritage .eyebrow,
+  .section-heritage .section-title,
+  .section-heritage .section-lead {
+    color: #1d1917;
+    text-shadow: none;
   }
   .card {
     box-shadow: none;

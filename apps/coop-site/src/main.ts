@@ -158,25 +158,8 @@ function initScrollspy(): void {
     });
   }
 
-  const supportsNativeScrollTarget =
-    typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('scroll-target-group: auto');
-
   const syncActiveFromViewport = () => {
     if (performance.now() < lockUntil) return;
-
-    if (supportsNativeScrollTarget) {
-      const nativeMatch = items.find(({ link }) => {
-        try {
-          return link.matches(':target-current');
-        } catch {
-          return false;
-        }
-      });
-      if (nativeMatch) {
-        setActive(nativeMatch.id);
-        return;
-      }
-    }
 
     const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 32;
     if (nearBottom) {
@@ -194,7 +177,7 @@ function initScrollspy(): void {
     setActive(current);
   };
 
-  if (typeof IntersectionObserver !== 'undefined' && !supportsNativeScrollTarget) {
+  if (typeof IntersectionObserver !== 'undefined') {
     const observer = new IntersectionObserver(
       () => {
         syncActiveFromViewport();

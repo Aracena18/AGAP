@@ -99,6 +99,8 @@ try {
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: join(shotDir, 'home-1366.png'), fullPage: true });
   await page.screenshot({ path: join(shotDir, 'home-1366-header.png'), clip: { x: 0, y: 0, width: 1366, height: 120 } });
+  await page.locator('#about').scrollIntoViewIfNeeded();
+  await page.locator('#about').screenshot({ path: join(shotDir, 'about-1366.png') });
 
   // Test FAQ <details> interaction on Home
   const faq = page.locator('#faq details').first();
@@ -129,6 +131,9 @@ try {
   await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: join(shotDir, 'home-390.png'), fullPage: true });
+  await page.locator('#about').scrollIntoViewIfNeeded();
+  await page.locator('#about').screenshot({ path: join(shotDir, 'about-390.png') });
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
 
   const menuBtn = page.getByRole('button', { name: 'Menu' });
   await menuBtn.click();
