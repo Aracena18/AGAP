@@ -120,4 +120,108 @@ function initResponsiveNav(): void {
   document.fonts?.ready.then(() => measureAndApply(true)).catch(() => {});
 }
 
+function initScrollspy(): void {
+  const nav = document.querySelector<HTMLElement>('.site-nav[data-scrollspy]');
+  if (!nav) return;
+
+  const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('.site-menu a[href^="#"]'));
+  if (!links.length) return;
+
+  const items = links
+    .map((link) => {
+      const id = link.getAttribute('href')?.slice(1) ?? '';
+      const target = id ? document.getElementById(id) : null;
+      return target ? { id, link, target } : null;
+    })
+    .filter((entry): entry is { id: string; link: HTMLAnchorElement; target: HTMLElement } => Boolean(entry));
+
+  if (!items.length) return;
+
+  const setActive = (activeId: string) => {
+    for (const { id, link } of items) {
+      const isCurrent = id === activeId;
+      link.classList.toggle('target-current', isCurrent);
+      if (isCurrent) {
+        link.setAttribute('aria-current', id === 'home' ? 'page' : 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    }
+  };
+
+  let lockUntil = 0;
+
+  for (const { id, link } of items) {
+    link.addEventListener('click', () => {
+      lockUntil = performance.now() + 700;
+      setActive(id);
+    });
+  }
+
+  const supportsNativeScrollTarget =
+    typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('scroll-target-group: auto');
+
+  const syncActiveFromViewport = () => {
+    if (performance.now() < lockUntil) return;
+
+    if (supportsNativeScrollTarget) {
+      const nativeMatch = items.find(({ link }) => {
+        try {
+          return link.matches(':target-current');
+        } catch {
+          return false;
+        }
+      });
+      if (nativeMatch) {
+        setActive(nativeMatch.id);
+        return;
+      }
+    }
+
+    const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 32;
+    if (nearBottom) {
+      setActive(items[items.length - 1].id);
+      return;
+    }
+
+    const headerHeight = document.querySelector<HTMLElement>('.site-header')?.getBoundingClientRect().height ?? 72;
+    let current = items[0].id;
+    for (const { id, target } of items) {
+      if (target.getBoundingClientRect().top <= headerHeight + 64) {
+        current = id;
+      }
+    }
+    setActive(current);
+  };
+
+  if (typeof IntersectionObserver !== 'undefined' && !supportsNativeScrollTarget) {
+    const observer = new IntersectionObserver(
+      () => {
+        syncActiveFromViewport();
+      },
+      { rootMargin: '-20% 0px -60% 0px', threshold: 0 },
+    );
+    for (const { target } of items) observer.observe(target);
+  }
+
+  window.addEventListener('scroll', syncActiveFromViewport, { passive: true });
+  document.addEventListener('scrollend', syncActiveFromViewport);
+  window.addEventListener('hashchange', () => {
+    const hashId = location.hash.slice(1);
+    if (items.some((item) => item.id === hashId)) {
+      lockUntil = performance.now() + 700;
+      setActive(hashId);
+    } else {
+      syncActiveFromViewport();
+    }
+  });
+
+  if (location.hash && items.some((item) => item.id === location.hash.slice(1))) {
+    setActive(location.hash.slice(1));
+  } else {
+    syncActiveFromViewport();
+  }
+}
+
 initResponsiveNav();
+initScrollspy();

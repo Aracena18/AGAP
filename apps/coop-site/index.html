@@ -10,8 +10,9 @@
       content="Official public website of DCCPEC Multipurpose Cooperative (formerly Davao Coca-Cola Plant Employees Cooperative), serving members in Davao City since 1956 with savings, share capital, and loan programs."
     />
     <link rel="canonical" href="https://dccpec.agap.software/" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="DCCPEC Multipurpose Cooperative · Since 1956" />
     <meta
@@ -60,7 +61,7 @@
           </span>
         </a>
 
-        <nav class="site-nav" aria-label="Primary">
+        <nav class="site-nav" aria-label="Primary" data-scrollspy>
           <button
             class="menu-button"
             type="button"
@@ -76,11 +77,11 @@
           </button>
 
           <ul id="site-menu" class="site-menu" popover="auto">
-            <li><a href="/" aria-current="page">Home</a></li>
-            <li><a href="/#about">About Us</a></li>
-            <li><a href="/#services">Services</a></li>
+            <li><a href="#home" aria-current="page">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
             <li><a href="/membership/">Membership</a></li>
-            <li><a href="/#contact">Contact</a></li>
+            <li><a href="#contact">Contact</a></li>
             <li>
               <a
                 class="nav-portal-link"
@@ -96,7 +97,7 @@
     </header>
 
     <main>
-      <section class="hero">
+      <section id="home" class="hero" tabindex="-1">
         <div class="container hero-grid">
           <div>
             <span class="pill">Established June 5, 1956 · Davao City</span>
@@ -156,7 +157,7 @@
         </div>
       </section>
 
-      <section id="about" class="section section-warm">
+      <section id="about" class="section section-warm" tabindex="-1">
         <div class="container">
           <div class="section-head">
             <span class="eyebrow">Heritage &amp; Stewardship</span>
@@ -239,7 +240,7 @@
         </div>
       </section>
 
-      <section id="services" class="section">
+      <section id="services" class="section" tabindex="-1">
         <div class="container">
           <div class="section-head">
             <span class="eyebrow">Products &amp; Member Programs</span>
@@ -483,7 +484,7 @@
         </div>
       </section>
 
-      <section id="contact" class="section section-warm">
+      <section id="contact" class="section section-warm" tabindex="-1">
         <div class="container">
           <div class="section-head">
             <span class="eyebrow">Offices &amp; Contact</span>

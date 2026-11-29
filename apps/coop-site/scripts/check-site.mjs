@@ -98,11 +98,27 @@ try {
   await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: join(shotDir, 'home-1366.png'), fullPage: true });
+  await page.screenshot({ path: join(shotDir, 'home-1366-header.png'), clip: { x: 0, y: 0, width: 1366, height: 120 } });
 
   // Test FAQ <details> interaction on Home
   const faq = page.locator('#faq details').first();
   await faq.locator('summary').click();
   assert.equal(await faq.getAttribute('open'), '');
+
+  // Test Scrollspy transitions active state cleanly from Home -> Services -> Contact
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  const homeNav = page.locator('#site-menu a[href="#home"]');
+  const servicesNav = page.locator('#site-menu a[href="#services"]');
+  const contactNav = page.locator('#site-menu a[href="#contact"]');
+  await expect(homeNav).toHaveAttribute('aria-current', 'page');
+
+  await servicesNav.click();
+  await expect(servicesNav).toHaveAttribute('aria-current', 'location');
+  await expect(homeNav).not.toHaveAttribute('aria-current', /./);
+
+  await contactNav.click();
+  await expect(contactNav).toHaveAttribute('aria-current', 'location');
+  await expect(servicesNav).not.toHaveAttribute('aria-current', /./);
 
   await page.goto(`${baseUrl}/membership/`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
