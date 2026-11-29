@@ -1,6 +1,6 @@
 // Browser rendering fixtures only. These page-scoped responses are explicitly
 // simulated; they do not implement a lending or document service.
-import { createDemoCases } from '../src/demo/cases';
+import { createDemoCases } from '../apps/web/src/demo/cases';
 import { assessCase } from '../packages/finance/src/index';
 import { schemas } from '../packages/contracts/src/schemas';
 

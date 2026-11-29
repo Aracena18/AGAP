@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 test('development-only decision preview loads browser-safe schemas with the intended fonts and responsive layout',async({page})=>{
   const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
-  await page.goto('/src/features/decision/staff-preview.html');
+  await page.goto('/src/test/previews/decision-preview.html');
   await expect(page.getByRole('heading',{name:'Current review basis'})).toBeVisible();
   await expect(page.getByText('Fictional UI simulation. This development preview is not a connected staff decision service or a sign-in flow.')).toBeVisible();
   await page.evaluate(()=>document.fonts.ready);

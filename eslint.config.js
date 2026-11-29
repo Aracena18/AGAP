@@ -22,32 +22,32 @@ export default tseslint.config(
     },
   },
   {
-    files: ['apps/**/*.{ts,tsx}'],
+    files: ['apps/api/**/*.{ts,tsx}'],
     rules: {
       'no-restricted-imports': ['error', {
         patterns: [{
-          group: ['**/src/domain', '**/src/domain/*', '**/src/app/*', '**/src/features/*', '**/src/demo/*', '**/src/shared/*'],
-          message: 'Server apps must not import from frontend src/. Import from packages/domain, packages/finance, or packages/contracts.',
+          group: ['**/src/domain', '**/src/domain/*', '**/src/app/*', '**/src/features/*', '**/src/demo/*', '**/src/shared/*', '**/apps/web/**'],
+          message: 'Server apps must not import from frontend apps/web/. Import from packages/domain, packages/finance, or packages/contracts.',
         }],
       }],
     },
   },
   {
-    files: ['src/**/*.{ts,tsx}'],
+    files: ['apps/web/src/**/*.{ts,tsx}'],
     rules: {
       'no-restricted-imports': ['error', {
         patterns: [
           {
-            group: ['**/apps/**'],
-            message: 'Frontend code must not import from apps/. Import shared contracts from packages/contracts or packages/api-client.',
+            group: ['**/apps/api/**'],
+            message: 'Frontend code must not import from apps/api/. Import shared contracts from packages/contracts or packages/api-client.',
           },
           {
             group: ['**/features/access/useCommand*', '**/features/access/usePage*', '**/features/access/useUnsavedChanges*'],
-            message: 'Shared workspace hooks live in src/shared/hooks/.',
+            message: 'Shared workspace hooks live in apps/web/src/shared/hooks/.',
           },
           {
             group: ['**/design-library/**'],
-            message: 'Frontend code must not import from design-library/. Place runtime assets in src/assets/ or public/.',
+            message: 'Frontend code must not import from design-library/. Place runtime assets in apps/web/src/assets/ or apps/web/public/.',
           },
         ],
       }],
